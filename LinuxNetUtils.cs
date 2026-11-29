@@ -16,7 +16,7 @@ namespace libertypre
         private const string NfqwsProsessName = "nfqws2";
 
         private static string TcpPorts = "80,443,2053,2083,2087,2096,8443";
-        private static string UdpPorts = "443,19294-19344,50000-50100,5054-5059,27000-27003";
+        private static string UdpPorts = "443,5054-5059,19294-19344,27000-27003,50000-50100";
         private static string ExtendedPorts = ",1024-65535";
 
         // Проверка зависимостей для Linux

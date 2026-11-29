@@ -103,7 +103,6 @@ namespace libertypre
                 "Arguments:\n" +
                 "  -h, --help       Show help\n" +
                 "  -c               Configuration file name (in the configs directory)\n" +
-                "  -i               Use tpws instead of nfqws (nftables)\n" +
                 "  -s, --stop       Stop winws2 / nfqws2 and delete WinDivert Service + clean rules\n" +
                 "  --ipset          Switch ipset file mode (full or stub)\n" +
                 "  --extended-ports Combo-switch extended ports mode (port filtering 1024-65535)\n" +
@@ -121,7 +120,6 @@ namespace libertypre
                 "Аргументы:\n" +
                 "  -h, --help       Показать справку\n" +
                 "  -c               Имя файла конфигурации (в каталоге configs)\n" +
-                "  -i               Использовать tpws вместо nfqws (nftables)\n" +
                 "  -s, --stop       Остановить winws2 / nfqws2 и удалить WinDivert сервис + очистка правил\n" +
                 "  --ipset          Переключатель режима работы ipset (полный или заглушка)\n" +
                 "  --extended-ports Комбо-переключатель расширенного режима портов (фильтрация портов 1024-65535)\n" +

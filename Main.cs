@@ -225,7 +225,7 @@ namespace libertypre
             {
                 if (!toolarguments.Contains("--uid"))
                 {
-                    toolarguments = GeneralUtils.GetLinuxUidGidArg() + toolarguments;
+                    toolarguments = GeneralUtils.GetLinuxUidGidArg() + " " + toolarguments;
                 }
             }
 

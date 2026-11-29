@@ -148,6 +148,22 @@ namespace libertypre
                     Thread.Sleep(3000);
                     return;
                 }
+                else if (arg == "--games-blob")
+                {
+                    // Выбор активного Fake файла для игр
+                    // Select Active Fake file for games
+                    BlobSwitchUtils.InteractiveSelectFake("games");
+                    Thread.Sleep(2000);
+                    return;
+                }
+                else if (arg == "--discord-blob")
+                {
+                    // Выбор активного Fake файла для Discord
+                    // Select Active Fake file for Discord
+                    BlobSwitchUtils.InteractiveSelectFake("discord");
+                    Thread.Sleep(2000);
+                    return;
+                }
                 else if (arg == "-c" && i + 1 < args.Length)
                 {
                     // Следующий аргумент это имя файла конфигурации
@@ -228,6 +244,11 @@ namespace libertypre
                     toolarguments = GeneralUtils.GetLinuxUidGidArg() + " " + toolarguments;
                 }
             }
+
+
+            // Выводим статус активных Fake файлов
+            // Displaying the status of active Fake files
+            ShowActiveFakeStatus();
 
             // Выводим статус использования ipset листа
             // Displaying the status of using the ipset list
@@ -426,6 +447,13 @@ namespace libertypre
             return true;
         }
 
+        // Метод для вывода статуса (с локализацией) активных Fake файлов
+        // Method for displaying status (with localization) of Active Fake files
+        private static void ShowActiveFakeStatus()
+        {
+            LocaleUtils.WriteTr("InfoActiveFakeStatus", BlobSwitchUtils.GetGamesBlob(), BlobSwitchUtils.GetDiscordBlob());
+        }
+
         // Метод для вывода статуса (с локализацей) использования ipset листа
         // Method for displaying status (with localization) using ipset list
         private static void ShowIpsetStatus()
@@ -538,7 +566,8 @@ namespace libertypre
                 .Select(line => line.Replace("@ExtendedPortsTCP@", tcpReplacement))
                 .Select(line => line.Replace("@ExtendedPortsUDP@", udpReplacement))
                 .Select(line => line.Replace("@Hostlist_Auto@", hostlistAutoArg))
-                .Select(line => line.Replace("^!", "!")));
+                .Select(line => line.Replace("@GAMES_BLOB@", BlobSwitchUtils.GetGamesBlob()))
+                .Select(line => line.Replace("@DISCORD_BLOB@", BlobSwitchUtils.GetDiscordBlob())));
         }
 
         // Унифицированный запуск утилиты

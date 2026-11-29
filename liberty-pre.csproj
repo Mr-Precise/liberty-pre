@@ -51,6 +51,7 @@
     <Compile Include="LinuxNetUtils.cs" />
     <Compile Include="ShortcutUtils.cs" />
     <Compile Include="AutoHostlistSwitchUtils.cs" />
+    <Compile Include="BlobSwitchUtils.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

@@ -110,6 +110,8 @@ namespace libertypre
                 "  --extended-ports-udp  Separate mode for UDP\n" +
                 "  --hidden         Switch hidden / invisible  mode of operation (daemon)\n" +
                 "  --hostlist-auto  Switch hostlist-auto mode (dynamic domain list)\n" +
+                "  --games-blob     Select active Fake file for games\n" +
+                "  --discord-blob   Select active Fake file for Discord\n" +
                 "  -v               Show version");
             _translations.Add("ru_ShowHelp",
                 "liberty-pre.exe -c <конфиг>.cfg\n" +
@@ -127,6 +129,8 @@ namespace libertypre
                 "  --extended-ports-udp  Отдельный режим для UDP\n" +
                 "  --hidden         Переключатель скрытого / невидимого режима работы (daemon)\n" +
                 "  --hostlist-auto  Переключатель режима hostlist-auto (динамический список доменов)\n" +
+                "  --games-blob     Выбор активного Fake файла для игр\n" +
+                "  --discord-blob   Выбор активного Fake файла для Discord\n" +
                 "  -v               Показать версию");
 
             _translations.Add("en_CreateShortcutsFailed", "[Error]: Error while creating shortcuts (.lnk): {0}");
@@ -403,6 +407,34 @@ namespace libertypre
                 "2. Прокрутите вниз до раздела \"Исключения\" и нажмите \"Добавление или удаление исключений\".\n" +
                 "3. Нажмите \"Добавить исключение\" -> \"Папка\" и выберите: \n{0}\n" +
                 "4. Перезапустите программу.");
+
+
+            _translations.Add("en_InfoActiveFakeStatus", "[Info]: Active Fake - Games: {0}, Discord: {1}");
+            _translations.Add("ru_InfoActiveFakeStatus", "[Информация]: Активный Fake - Игры: {0}, Discord: {1}");
+
+            _translations.Add("en_InfoFakeSelectHeader", "Select active Fake for - [{0}]:");
+            _translations.Add("ru_InfoFakeSelectHeader", "Выберите активный Fake файл для - [{0}]:");
+
+            _translations.Add("en_FakeTargetGames", "GAMES");
+            _translations.Add("ru_FakeTargetGames", "ИГРЫ");
+
+            _translations.Add("en_FakeTargetDiscord", "DISCORD");
+            _translations.Add("ru_FakeTargetDiscord", "DISCORD");
+
+            _translations.Add("en_FakeTableHeader", " #  | Fake Name            | Active for");
+            _translations.Add("ru_FakeTableHeader", " #  | Имя Fake             | Активен для");
+
+            _translations.Add("en_FakeSelectPrompt", "Enter number: ");
+            _translations.Add("ru_FakeSelectPrompt", "Введите номер и нажмите Enter: ");
+
+            _translations.Add("en_DoneFakeSwitched", "[Done]: Active Fake for [{0}] set to: {1}");
+            _translations.Add("ru_DoneFakeSwitched", "[Готово]: Активный Fake файл для [{0}] установлен: {1}");
+
+            _translations.Add("en_ErrorFakeListEmpty", "[Error]: No available Fake (.bin) files found in data/load-blobs.lua!");
+            _translations.Add("ru_ErrorFakeListEmpty", "[Ошибка]: В data/load-blobs.lua не найдено доступных Fake (.bin) файлов!");
+
+            _translations.Add("en_ErrorFakeInvalidChoice", "[Error]: Invalid Fake number: {0}");
+            _translations.Add("ru_ErrorFakeInvalidChoice", "[Ошибка]: Неверный номер Fake: {0}");
         }
 
         // Метод для вывода переведенного текста с форматированием

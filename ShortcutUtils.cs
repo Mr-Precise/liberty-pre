@@ -75,6 +75,8 @@ $Shortcut.Save();";
                 CreateWindowsShortcut("liberty-pre SWITCH - Extended Ports TCP.lnk", selfPath, "--extended-ports-tcp", ",2");
                 CreateWindowsShortcut("liberty-pre SWITCH - Extended Ports UDP.lnk", selfPath, "--extended-ports-udp", ",2");
                 CreateWindowsShortcut("liberty-pre SWITCH - hostlist-auto.lnk", selfPath, "--hostlist-auto", ",2");
+                CreateWindowsShortcut("liberty-pre SWITCH - Games Fake.lnk", selfPath, "--games-blob", ",2");
+                CreateWindowsShortcut("liberty-pre SWITCH - Discord Fake.lnk", selfPath, "--discord-blob", ",2");
                 // custom
                 CreateWindowsShortcut("liberty-pre extra cloudflare warp.lnk", selfPath, "-c extra-cloudflare.cfg");
                 CreateWindowsShortcut("liberty-pre cringe.lnk", selfPath, "-c cringe.cfg");

@@ -3,7 +3,7 @@
 Читать на [Русском](README.md) языке
 
 ### What is this?
-Implementation of a launcher for winws.exe or nfqws (DPI bypass tool) in C#, with profile support.  
+Implementation of a launcher for winws2.exe or nfqws2 (DPI bypass tool) in C#, with profile support.  
 A locally working tool designed to restore free information exchange and open access to YouTube, Discord, etc.  
 Currently in development.
 
@@ -11,8 +11,8 @@ _This project is created solely to restore stable access to common educational, 
 
 ### How does it work?
 Checks for everything necessary, the presence of an existing process, the interface language and OS.  
-Reads the specified configuration file with startup arguments, then runs winws.exe with administrator rights in a minimized window.  
-If we are on Linux, we also check for sudo, it asks for a password and nfqws starts.  
+Reads the specified configuration file with startup arguments, then runs winws2.exe with administrator rights in a minimized window.  
+If we are on Linux, we also check for sudo, it asks for a password and nfqws2 starts.  
 By default, reads the configuration (profile) `default.cfg`  
 When you first launch the program, it `automatically` creates the necessary shortcuts with configurations in the same directory.  
 To run with an custom configuration, run liberty-pre with the argument `-c config_name.cfg`  
@@ -57,10 +57,10 @@ cd path/to/liberty-pre/
 ```
 
 ### Caution:
-💯 The executable files that is in the bin directory, for example winws.exe, is taken from the original repository [github.com/bol-van/zapret](https://github.com/bol-van/zapret). It is not safe to use from other places / authors.  
+💯 The executable files that is in the bin directory, for example winws2.exe, is taken from the original repository [github.com/bol-van/zapret](https://github.com/bol-van/zapret). It is not safe to use from other places / authors.  
 
-⚠️ Why might antivirus software react to winws (WinDivert)?  
-The Windows component winws.exe requires the WinDivert driver to function. This driver is necessary to intercept and modify network traffic for bypassing blocks, as Windows lacks built-in equivalents to Linux's iptables/nftables.
+⚠️ Why might antivirus software react to winws2 (WinDivert)?  
+The Windows component winws2.exe requires the WinDivert driver to function. This driver is necessary to intercept and modify network traffic for bypassing blocks, as Windows lacks built-in equivalents to Linux's iptables/nftables.
 
 WinDivert is a legitimate and signed tool. However, its capability to hook into the network stack is a technique also used by some malware. Therefore, antivirus software and Windows Defender often classify such drivers as hacking tools or Potentially Unwanted Programs (PUPs).
 

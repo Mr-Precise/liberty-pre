@@ -217,6 +217,18 @@ namespace libertypre
                 LocaleUtils.WriteTr("InfoHiddenMode");
             }
 
+            // Добавляем аргумент --uid= для передачи идентификатора пользователя (Linux)
+            // Нужно для корректной работы nqfws2 при запуске через sudo (он понижает себе права до обычного пользователя)
+            // Add the --uid= argument to pass the user id (Linux)
+            // This is necessary for the correct operation of nqfws2 when running via sudo (it lowers its rights to a regular user)
+            if (GeneralUtils.IsLinux())
+            {
+                if (!toolarguments.Contains("--uid"))
+                {
+                    toolarguments = GeneralUtils.GetLinuxUidGidArg() + toolarguments;
+                }
+            }
+
             // Выводим статус использования ipset листа
             // Displaying the status of using the ipset list
             ShowIpsetStatus();
@@ -225,8 +237,8 @@ namespace libertypre
             // Displaying the status of hostlist-auto
             ShowHostlistAutoStatus();
 
-            // Запуск основной утилиты (winws / nfqws)
-            // Start main utility (winws / nfqws)
+            // Запуск основной утилиты (winws2 / nfqws2)
+            // Start main utility (winws2 / nfqws2)
             StartUnified(toolDPIexe, toolarguments, configFile);
 
             // Ожидание завершения фоновых задач
@@ -308,9 +320,9 @@ namespace libertypre
                     return false;
                 }
 
-                // Если nfqws не найден в системе, используем встроенный в зависимости от архитектуры
-                // If nfqws is not found in the system, use the built-in one depending on the architecture
-                if (!GeneralUtils.UnixCommandExists("nfqws"))
+                // Если nfqws2 не найден в системе, используем встроенный в зависимости от архитектуры
+                // If nfqws2 is not found in the system, use the built-in one depending on the architecture
+                if (!GeneralUtils.UnixCommandExists("nfqws2"))
                 {
                     if (GeneralUtils.IsArmArchitecture(false))
                     {
@@ -323,27 +335,27 @@ namespace libertypre
                             return false;
                         }
 
-                        // Для arm64 используем nfqws из bin/arm64
-                        // For arm64, use nfqws from bin/arm64
-                        toolDPIexe = Path.Combine(bindirArm64Path, "nfqws");
+                        // Для arm64 используем nfqws2 из bin/arm64
+                        // For arm64, use nfqws2 from bin/arm64
+                        toolDPIexe = Path.Combine(bindirArm64Path, "nfqws2");
                         LocaleUtils.WriteTr("InfoUsedNfqws", " (arm64)");
                     }
                     else
                     {
-                        toolDPIexe = Path.Combine(bindirPath, "nfqws");
+                        toolDPIexe = Path.Combine(bindirPath, "nfqws2");
                         LocaleUtils.WriteTr("InfoUsedNfqws", " (x86_64)");
                     }
                 }
                 else
                 {
-                    // Используем nfqws из path системы
-                    // Use nfqws from system path
-                    toolDPIexe = "nfqws";
+                    // Используем nfqws2 из path системы
+                    // Use nfqws2 from system path
+                    toolDPIexe = "nfqws2";
                     LocaleUtils.WriteTr("InfoUsedNfqws", " (system)");
                 }
 
-                // Проверяем на всякий случай существование nfqws
-                // Just in case, check the existence of nfqws
+                // Проверяем на всякий случай существование nfqws2
+                // Just in case, check the existence of nfqws2
                 if (!File.Exists(toolDPIexe))
                 {
                     LocaleUtils.WriteTr("ErrorNfqwsNotFound", toolDPIexe);
@@ -378,8 +390,8 @@ namespace libertypre
                 GeneralUtils.CheckAndEnableTcpTimestamps();
             }
 
-            // Настройка и проверка существования winws.exe в зависимоссти от архитектуры (Windows)
-            // Set and check winws.exe existence depending on architecture (Windows)
+            // Настройка и проверка существования winws2.exe в зависимоссти от архитектуры (Windows)
+            // Set and check winws2.exe existence depending on architecture (Windows)
             if (!GeneralUtils.IsLinuxOrMacOS())
             {
                 if (GeneralUtils.IsArmArchitecture(true))
@@ -393,15 +405,15 @@ namespace libertypre
                         return false;
                     }
 
-                    // Для arm64 используем winws.exe из bin/arm64
-                    // For arm64, use winws.exe from bin/arm64
-                    toolDPIexe = Path.Combine(bindirArm64Path, "winws.exe");
+                    // Для arm64 используем winws2.exe из bin/arm64
+                    // For arm64, use winws2.exe from bin/arm64
+                    toolDPIexe = Path.Combine(bindirArm64Path, "winws2.exe");
                 }
                 else
                 {
-                    // По умолчанию x86 64-бит, используем winws.exe из bin
-                    // By default x86 64-bit, use winws.exe from bin
-                    toolDPIexe = Path.Combine(bindirPath, "winws.exe");
+                    // По умолчанию x86 64-бит, используем winws2.exe из bin
+                    // By default x86 64-bit, use winws2.exe from bin
+                    toolDPIexe = Path.Combine(bindirPath, "winws2.exe");
                 }
 
                 if (!File.Exists(toolDPIexe))
@@ -539,13 +551,13 @@ namespace libertypre
 
             // Название процесса для проверки запущенных утилит
             // Process name for checking running utilities
-            string processName = "winws";
+            string processName = "winws2";
 
             // Настройка для Linux
             // Setup for Linux
             if (GeneralUtils.IsLinux())
             {
-                processName = "nfqws";
+                processName = "nfqws2";
                 shellexToggle = false;
                 lastToolProgram = "sudo"; // Требуются права root / Requires root 
                 lastToolArguments = $"{toolprogram} {toolarguments}";
@@ -606,8 +618,8 @@ namespace libertypre
                     // Just in case, we give the process time to start normally
                     Thread.Sleep(3000);
 
-                    // Проверяем, запустился ли nfqws
-                    // Check if nfqws has started
+                    // Проверяем, запустился ли nfqws2
+                    // Check if nfqws2 has started
                     if (!LinuxNetUtils.VerifyNfqwsRunning())
                     {
                         LocaleUtils.WriteTr("ErrorFirstVerifyNfqwsRun");
@@ -645,16 +657,16 @@ namespace libertypre
                 }
                 else
                 {
-                    // Запускаем winws (Windows)
-                    // Run winws (Windows)
+                    // Запускаем winws2 (Windows)
+                    // Run winws2 (Windows)
                     LocaleUtils.WriteTr("InfoWinwsMinimized");
                     Process.Start(UniStartInfo);
                 }
             }
             catch (Exception ex)
             {
-                // Странная проблема при запуске winws или nfqws
-                // Strange problems when starting winws or nfqws
+                // Странная проблема при запуске winws2 или nfqws2
+                // Strange problems when starting winws2 or nfqws2
                 if (!GeneralUtils.IsLinuxOrMacOS() && ex is Win32Exception win32Ex && win32Ex.NativeErrorCode == 1223)
                 {
                     // Код 1223 = ERROR_CANCELLED (пользователь отменил UAC или блокировка Defender)

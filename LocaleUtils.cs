@@ -49,17 +49,17 @@ namespace libertypre
             _translations.Add("en_DataDirNotFound", "[Error]: The data directory not found.");
             _translations.Add("ru_DataDirNotFound", "[Ошибка]: Каталог data не найден.");
 
-            _translations.Add("en_ErrorWinwsNotFound", "[Error]: File winws.exe not found in {0}.");
-            _translations.Add("ru_ErrorWinwsNotFound", "[Ошибка]: Файл winws.exe не найден в {0}.");
+            _translations.Add("en_ErrorWinwsNotFound", "[Error]: File winws2.exe not found in {0}.");
+            _translations.Add("ru_ErrorWinwsNotFound", "[Ошибка]: Файл winws2.exe не найден в {0}.");
 
-            _translations.Add("en_ErrorNfqwsNotFound", "[Error]: File nfqws not found in {0}.");
-            _translations.Add("ru_ErrorNfqwsNotFound", "[Ошибка]: Файл nfqws не найден в {0}.");
+            _translations.Add("en_ErrorNfqwsNotFound", "[Error]: File nfqws2 not found in {0}.");
+            _translations.Add("ru_ErrorNfqwsNotFound", "[Ошибка]: Файл nfqws2 не найден в {0}.");
 
             _translations.Add("en_WarningConfigFileNotSpecified", "[Warning]: Configuration file not specified, loading default.");
             _translations.Add("ru_WarningConfigFileNotSpecified", "[Предупреждение]: Конфигурационный файл не указан, загружаем по умолчанию.");
 
-            _translations.Add("en_InfoUsedNfqws", "[Info]: Linux / Used nfqws{0} (nftables).");
-            _translations.Add("ru_InfoUsedNfqws", "[Информация]: Linux / Используется nfqws{0} (nftables).");
+            _translations.Add("en_InfoUsedNfqws", "[Info]: Linux / Used nfqws2{0} (nftables).");
+            _translations.Add("ru_InfoUsedNfqws", "[Информация]: Linux / Используется nfqws2{0} (nftables).");
 
             _translations.Add("en_InfoHiddenMode", "[Info]: The hidden / invisible mode of operation (daemon) is used.");
             _translations.Add("ru_InfoHiddenMode", "[Информация]: Используется скрытый / невидимый режим работы (daemon).");
@@ -79,11 +79,11 @@ namespace libertypre
             _translations.Add("en_DoneWinwsStarted", "[Done]: Started with configuration: {0}");
             _translations.Add("ru_DoneWinwsStarted", "[Готово]: Запущено с конфигурацией: {0}");
 
-            _translations.Add("en_InfoWinwsMinimized", "[Info]: winws is minimized, this window will close itself in 3 seconds...");
-            _translations.Add("ru_InfoWinwsMinimized", "[Информация]: winws теперь свёрнут, это окно само закроется через 3 секунды...");
+            _translations.Add("en_InfoWinwsMinimized", "[Info]: winws2 is minimized, this window will close itself in 3 seconds...");
+            _translations.Add("ru_InfoWinwsMinimized", "[Информация]: winws2 теперь свёрнут, это окно само закроется через 3 секунды...");
 
-            _translations.Add("en_ErrorProblemStartToolDPI", "[Error]: Problems starting winws.exe or nfqws: {0}");
-            _translations.Add("ru_ErrorProblemStartToolDPI", "[Ошибка]: Проблемы при запуске winws.exe или nfqws: {0}");
+            _translations.Add("en_ErrorProblemStartToolDPI", "[Error]: Problems starting winws2.exe or nfqws2: {0}");
+            _translations.Add("ru_ErrorProblemStartToolDPI", "[Ошибка]: Проблемы при запуске winws2.exe или nfqws2: {0}");
 
             _translations.Add("en_ShowVersion",
                 "liberty-pre zapret launcher {0}\n" +
@@ -104,7 +104,7 @@ namespace libertypre
                 "  -h, --help       Show help\n" +
                 "  -c               Configuration file name (in the configs directory)\n" +
                 "  -i               Use tpws instead of nfqws (nftables)\n" +
-                "  -s, --stop       Stop winws / nfqws and delete WinDivert Service + clean rules\n" +
+                "  -s, --stop       Stop winws2 / nfqws2 and delete WinDivert Service + clean rules\n" +
                 "  --ipset          Switch ipset file mode (full or stub)\n" +
                 "  --extended-ports Combo-switch extended ports mode (port filtering 1024-65535)\n" +
                 "  --extended-ports-tcp  Separate mode for TCP\n" +
@@ -122,7 +122,7 @@ namespace libertypre
                 "  -h, --help       Показать справку\n" +
                 "  -c               Имя файла конфигурации (в каталоге configs)\n" +
                 "  -i               Использовать tpws вместо nfqws (nftables)\n" +
-                "  -s, --stop       Остановить winws / nfqws и удалить WinDivert сервис + очистка правил\n" +
+                "  -s, --stop       Остановить winws2 / nfqws2 и удалить WinDivert сервис + очистка правил\n" +
                 "  --ipset          Переключатель режима работы ipset (полный или заглушка)\n" +
                 "  --extended-ports Комбо-переключатель расширенного режима портов (фильтрация портов 1024-65535)\n" +
                 "  --extended-ports-tcp  Отдельный режим для TCP\n" +
@@ -146,8 +146,8 @@ namespace libertypre
             _translations.Add("en_UpdCheckLatest", "[UPD]: You have the latest version.");
             _translations.Add("ru_UpdCheckLatest", "[UPD]: У вас актуальная версия.");
 
-            _translations.Add("en_StopRemoveDrv", "[Done]: winws is stopped + WinDivert unload.");
-            _translations.Add("ru_StopRemoveDrv", "[Готово]: winws завершен + выгружен WinDivert.");
+            _translations.Add("en_StopRemoveDrv", "[Done]: winws2 is stopped + WinDivert unload.");
+            _translations.Add("ru_StopRemoveDrv", "[Готово]: winws2 завершен + выгружен WinDivert.");
 
             _translations.Add("en_UpdateSkip", "[UPD]: Update notifications disabled by user.");
             _translations.Add("ru_UpdateSkip", "[UPD]: Уведомления об обновлениях отключены пользователем.");
@@ -292,30 +292,30 @@ namespace libertypre
             _translations.Add("en_ErrorSudoCommandFailed", "[Error]: Failed to run sudo command: '{0}': {1}");
             _translations.Add("ru_ErrorSudoCommandFailed", "[Ошибка]: Не удалось запустить команду sudo: '{0}': {1}");
 
-            _translations.Add("en_WarnPkillNfqws", "[Warning]: Failed to stop nfqws with pkill, trying sudo...");
-            _translations.Add("ru_WarnPkillNfqws", "[Предупреждение]: Не удалось остановить nfqws с помощью pkill, пробуем через sudo...");
+            _translations.Add("en_WarnPkillNfqws", "[Warning]: Failed to stop nfqws2 with pkill, trying sudo...");
+            _translations.Add("ru_WarnPkillNfqws", "[Предупреждение]: Не удалось остановить nfqws2 с помощью pkill, пробуем через sudo...");
 
-            _translations.Add("en_ErrorStopNfqws", "[Error]: Error stopping nfqws: {0}");
-            _translations.Add("ru_ErrorStopNfqws", "[Ошибка]: Ошибка остановки nfqws: {0}");
+            _translations.Add("en_ErrorStopNfqws", "[Error]: Error stopping nfqws2: {0}");
+            _translations.Add("ru_ErrorStopNfqws", "[Ошибка]: Ошибка остановки nfqws2: {0}");
 
             _translations.Add("en_InfoNftExtendedPortsEnabled", "[Info]: nftables - extended ports mode ({0}) enabled (1024-65535)");
             _translations.Add("ru_InfoNftExtendedPortsEnabled", "[Информация]: nftables - включен режим расширенных портов ({0}) (1024-65535)");
 
             _translations.Add("en_InfoNfqwsAlreadyRunning",
-                "[Warning]: nfqws process is already running\n" +
+                "[Warning]: nfqws2 process is already running\n" +
                 "[Info]: Stopping existing process and cleaning rules...");
             _translations.Add("ru_InfoNfqwsAlreadyRunning",
-                "[Предупреждение]: Процесс nfqws уже запущен\n" +
+                "[Предупреждение]: Процесс nfqws2 уже запущен\n" +
                 "[Информация]: Остановка существующих процессов и очистка правил...");
 
-            _translations.Add("en_InfoVerifyNfqwsRun", "[Info]: nfqws is running.");
-            _translations.Add("ru_InfoVerifyNfqwsRun", "[Информация]: nfqws запущен.");
+            _translations.Add("en_InfoVerifyNfqwsRun", "[Info]: nfqws2 is running.");
+            _translations.Add("ru_InfoVerifyNfqwsRun", "[Информация]: nfqws2 запущен.");
 
-            _translations.Add("en_ErrorVerifyNfqwsRun", "[Error]: (check) nfqws failed to start.");
-            _translations.Add("ru_ErrorVerifyNfqwsRun", "[Ошибка]: (проверка) Не удалось запустить nfqws.");
+            _translations.Add("en_ErrorVerifyNfqwsRun", "[Error]: (check) nfqws2 failed to start.");
+            _translations.Add("ru_ErrorVerifyNfqwsRun", "[Ошибка]: (проверка) Не удалось запустить nfqws2.");
 
-            _translations.Add("en_ErrorFirstVerifyNfqwsRun", "[Error]: nfqws failed to start. Please check sudo permissions.");
-            _translations.Add("ru_ErrorFirstVerifyNfqwsRun", "[Ошибка]: Не удалось запустить nfqws. Пожалуйста, проверьте права sudo.");
+            _translations.Add("en_ErrorFirstVerifyNfqwsRun", "[Error]: nfqws2 failed to start. Please check sudo permissions.");
+            _translations.Add("ru_ErrorFirstVerifyNfqwsRun", "[Ошибка]: Не удалось запустить nfqws2. Пожалуйста, проверьте права sudo.");
 
             _translations.Add("en_ErrorConfigureNft", "[Error]: Failed to configure nftables: {0}");
             _translations.Add("ru_ErrorConfigureNft", "[Ошибка]: Не удалось настроить nftables: {0}");
@@ -344,11 +344,11 @@ namespace libertypre
             _translations.Add("en_ErrorCreateNftTable", "[Error]: Failed to create nft table.");
             _translations.Add("ru_ErrorCreateNftTable", "[Ошибка]: не удалось создать таблицу nft.");
 
-            _translations.Add("en_InfoStoppingNfqws", "[Info]: Stopping nfqws process...");
-            _translations.Add("ru_InfoStoppingNfqws", "[Информация]: Останавливаем процесс nfqws...");
+            _translations.Add("en_InfoStoppingNfqws", "[Info]: Stopping nfqw2 process...");
+            _translations.Add("ru_InfoStoppingNfqws", "[Информация]: Останавливаем процесс nfqws2...");
 
-            _translations.Add("en_SuccessNfqwsStopped", "[Success]: nfqws stopped.");
-            _translations.Add("ru_SuccessNfqwsStopped", "[Успешно]: nfqws остановлен.");
+            _translations.Add("en_SuccessNfqwsStopped", "[Success]: nfqws2 stopped.");
+            _translations.Add("ru_SuccessNfqwsStopped", "[Успешно]: nfqws2 остановлен.");
 
             _translations.Add("en_InfoCleaningNftRules", "[Info]: Cleaning nftables rules...");
             _translations.Add("ru_InfoCleaningNftRules", "[Информация]: Очищаем правила nftables...");
@@ -393,13 +393,13 @@ namespace libertypre
             _translations.Add("en_InfoTcpTimestampsEnableSkipped", "[Info]: TCP timestamps enabling skipped (for advanced users).");
             _translations.Add("ru_InfoTcpTimestampsEnableSkipped", "[Информация]: Включение TCP timestamps пропущено (для продвинутых пользователей).");
 
-            _translations.Add("en_ErrorDefenderBlock", "\n[Error]: winws.exe launch was blocked by SmartScreen / Microsoft Defender, or the UAC prompt was canceled.\n" +
+            _translations.Add("en_ErrorDefenderBlock", "\n[Error]: winws2.exe launch was blocked by SmartScreen / Microsoft Defender, or the UAC prompt was canceled.\n" +
                 "Possible solution: Add the application folder to Microsoft Defender exclusions and/or check launch permissions.\n" +
                 "1. Open \"Windows Security\" (Windows Defender Security Center on older systems) -> \"Virus & threat protection\" -> \"Manage settings\".\n" +
                 "2. Scroll down to \"Exclusions\" and click \"Add or remove exclusions\".\n" +
                 "3. Click \"Add an exclusion\" -> \"Folder\", then select: \n{0}\n" +
                 "4. Restart the program.");
-            _translations.Add("ru_ErrorDefenderBlock", "\n[Ошибка]: Запуск winws.exe был заблокирован SmartScreen / Microsoft Defender или Вы отменили UAC запрос.\n" +
+            _translations.Add("ru_ErrorDefenderBlock", "\n[Ошибка]: Запуск winws2.exe был заблокирован SmartScreen / Microsoft Defender или Вы отменили UAC запрос.\n" +
                 "Возможное решение: Добавьте папку с приложением в исключения Microsoft Defender и/или проверьте права на запуск.\n" +
                 "1. Откройте \"Безопасность Windows\" (или \"Центр безопасности Защитника Windows\" в старых версиях) -> \"Защита от вирусов и угроз\" -> \"Управление настройками\".\n" +
                 "2. Прокрутите вниз до раздела \"Исключения\" и нажмите \"Добавление или удаление исключений\".\n" +

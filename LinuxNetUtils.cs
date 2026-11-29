@@ -13,7 +13,7 @@ namespace libertypre
         private const string NftChain = "output_chain";
         private const string NftComment = "liberty-pre";
         private const int QueueNumber = 0;
-        private const string NfqwsProsessName = "nfqws";
+        private const string NfqwsProsessName = "nfqws2";
 
         private static string TcpPorts = "80,443,2053,2083,2087,2096,8443";
         private static string UdpPorts = "443,19294-19344,50000-50100,5054-5059,27000-27003";
@@ -39,8 +39,8 @@ namespace libertypre
             return true;
         }
 
-        // Остановка процесса nfqws
-        // Stop the nfqws process
+        // Остановка процесса nfqws2
+        // Stop the nfqws2 process
         public static void StopNfqws()
         {
             try
@@ -56,7 +56,7 @@ namespace libertypre
                         StartInfo = new ProcessStartInfo
                         {
                             FileName = "pkill",
-                            Arguments = "-f nfqws",
+                            Arguments = "-f nfqws2",
                             RedirectStandardOutput = true,
                             RedirectStandardError = true,
                             UseShellExecute = false,
@@ -78,7 +78,7 @@ namespace libertypre
                     else
                     {
                         LocaleUtils.WriteTr("WarnPkillNfqws");
-                        GeneralUtils.RunLinuxSudoCommandReadToEnd("pkill -f nfqws");
+                        GeneralUtils.RunLinuxSudoCommandReadToEnd("pkill -f nfqws2");
                     }
                 }
             }
@@ -246,8 +246,8 @@ namespace libertypre
             }
         }
 
-        // Остановка всего (nfqws + nftables)
-        // Stop everything (nfqws + nftables)
+        // Остановка всего (nfqws2 + nftables)
+        // Stop everything (nfqws2 + nftables)
         public static void StopAll()
         {
             StopNfqws();
@@ -268,8 +268,8 @@ namespace libertypre
             return true;
         }
 
-        // Проверка, работает ли nfqws корректно (после запуска)
-        // Check if nfqws works correctly (after launch)
+        // Проверка, работает ли nfqws2 корректно (после запуска)
+        // Check if nfqws2 works correctly (after launch)
         public static bool VerifyNfqwsRunning()
         {
             int attempts = 0;

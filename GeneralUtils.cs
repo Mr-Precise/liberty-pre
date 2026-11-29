@@ -4,6 +4,7 @@ using System.IO;
 using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Runtime.InteropServices;
 using Microsoft.Win32;
 
 namespace libertypre
@@ -14,6 +15,12 @@ namespace libertypre
         // Registry path for TCP parameters and key name for TCP 1323 options (timestamps)
         private const string registryPath = @"SYSTEM\CurrentControlSet\Services\Tcpip\Parameters";
         private const string keyName = "Tcp1323Opts";
+
+        [DllImport("libc", EntryPoint = "getuid")]
+        private static extern uint GetLibcUid();
+
+        [DllImport("libc", EntryPoint = "getgid")]
+        private static extern uint GetLibcGid();
 
         // Выполнение команды с захватом вывода
         // Execute command with output capture
@@ -53,11 +60,11 @@ namespace libertypre
         {
             try
             {
-                Process[] processes = Process.GetProcessesByName("winws");
+                Process[] processes = Process.GetProcessesByName("winws2");
                 foreach (Process proc in processes)
                 {
-                    // Принудительно завершаем процесс winws
-                    // Force terminate winws process
+                    // Принудительно завершаем процесс winws2
+                    // Force terminate winws2 process
                     proc.Kill();
                     proc.WaitForExit(1000);
                 }
@@ -165,6 +172,46 @@ namespace libertypre
 
             return !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("DISPLAY")) ||
                    !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("WAYLAND_DISPLAY"));
+        }
+
+        // Получение аргумента --uid для Linux, если процесс запущен через sudo
+        // Get --uid argument for Linux if the process is run via sudo
+        public static string GetLinuxUidGidArg()
+        {
+            string sudoUid = Environment.GetEnvironmentVariable("SUDO_UID");
+            string sudoGid = Environment.GetEnvironmentVariable("SUDO_GID");
+
+            if (!string.IsNullOrEmpty(sudoUid) && !string.IsNullOrEmpty(sudoGid))
+            {
+                if (uint.TryParse(sudoUid, out uint parsedUid) && uint.TryParse(sudoGid, out uint parsedGid))
+                {
+                    if (parsedUid > 0)
+                    {
+                        return string.Format("--uid={0}:{1}", parsedUid, parsedGid);
+                    }
+                }
+            }
+
+            try
+            {
+                // Если переменные окружения SUDO_UID и SUDO_GID не установлены, пробуем получить uid/gid через libc
+                // If the environment variables SUDO_UID and SUDO_GID are not set, try to get uid/gid via libc
+                uint uid = GetLibcUid();
+                uint gid = GetLibcGid();
+
+                if (uid > 0)
+                {
+                    return string.Format("--uid={0}:{1}", uid, gid);
+                }
+            }
+            catch
+            {
+                // Игнорируем ошибки при вызове GetLibcUid/GetLibcGid
+                // Ignore errors when calling GetLibcUid/GetLibcGid
+            }
+            // Если uid не удалось определить, возвращаем значение по умолчанию (1000:1000)
+            // If uid could not be determined, return the default value (1000:1000)
+            return "--uid=1000:1000";
         }
 
         // Получение архитектуры системы для Windows и Linux

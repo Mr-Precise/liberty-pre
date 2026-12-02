@@ -57,7 +57,7 @@ jobs:
       - name: Download and extract WinDivert and zapret
         run: |
           wget -O zapret2.zip "https://github.com/bol-van/zapret2/releases/download/v${{ github.event.inputs.version }}/zapret2-v${{ github.event.inputs.version }}.zip"
-          wget -O zapret.tar.gz "https://github.com/bol-van/zapret2/releases/download/v${{ github.event.inputs.version }}/zapret2-v${{ github.event.inputs.version }}.tar.gz"
+          wget -O zapret2.tar.gz "https://github.com/bol-van/zapret2/releases/download/v${{ github.event.inputs.version }}/zapret2-v${{ github.event.inputs.version }}.tar.gz"
           wget -O WinDivert.zip https://github.com/basil00/WinDivert/releases/download/v2.2.2/WinDivert-2.2.2-A.zip
           wget -O bin/Release/bin/arm64/WinDivert64.sys https://raw.githubusercontent.com/bol-van/zapret-win-bundle/master/arm64/WinDivert64.sys
           unzip -j WinDivert.zip "*/x64/WinDivert.dll" -d bin/Release/bin/arm64/

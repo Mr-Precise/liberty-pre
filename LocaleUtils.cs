@@ -435,6 +435,9 @@ namespace libertypre
 
             _translations.Add("en_ErrorFakeInvalidChoice", "[Error]: Invalid Fake number: {0}");
             _translations.Add("ru_ErrorFakeInvalidChoice", "[Ошибка]: Неверный номер Fake: {0}");
+
+            _translations.Add("en_WarningPowerShellNotFound", "[Warning]: PowerShell not found on the system, shortcut creation skipped.");
+            _translations.Add("ru_WarningPowerShellNotFound", "[Предупреждение]: PowerShell не найден в системе, создание ярлыков пропущено.");
         }
 
         // Метод для вывода переведенного текста с форматированием

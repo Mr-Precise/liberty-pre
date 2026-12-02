@@ -438,6 +438,9 @@ namespace libertypre
 
             _translations.Add("en_WarningPowerShellNotFound", "[Warning]: PowerShell not found on the system, shortcut creation skipped.");
             _translations.Add("ru_WarningPowerShellNotFound", "[Предупреждение]: PowerShell не найден в системе, создание ярлыков пропущено.");
+
+            _translations.Add("en_WarningCloudDirectory", "[Warning] Possible, the application is running from a cloud-synced folder ({0}).\n Cloud sync (OneDrive, Google Drive or iCloud) may block WinDivert driver loading and config access.\n It is recommended to move the folder to a local root path, example C:\\liberty-pre");
+            _translations.Add("ru_WarningCloudDirectory", "[Внимание] Вероятно, программа запущена из облачной папки ({0}).\n Синхронизация (OneDrive, Google Drive или iCloud) может блокировать загрузку драйвера WinDivert и работу конфигов.\n Рекомендуется переместить папку в корень диска, например C:\\liberty-pre");
         }
 
         // Метод для вывода переведенного текста с форматированием

@@ -155,6 +155,90 @@ namespace libertypre
             }
         }
 
+        // Проверка, находится ли каталог в облачной синхронизации с Cloud Files API
+        // Check if the directory is inside a cloud-synced folder using Cloud Files API
+        public static bool IsCloudSyncedDirectory(string targetPath)
+        {
+            if (string.IsNullOrEmpty(targetPath))
+            {
+                return false;
+            }
+
+            try
+            {
+                string fullPath = Path.GetFullPath(targetPath);
+
+                // Проверка через переменные окружения OneDrive
+                // Check via OneDrive environment variables
+                string[] oneDriveEnvVars = { "OneDrive", "OneDriveConsumer", "OneDriveCommercial" };
+                foreach (string envVar in oneDriveEnvVars)
+                {
+                    string odPath = Environment.GetEnvironmentVariable(envVar);
+                    if (!string.IsNullOrEmpty(odPath))
+                    {
+                        string cleanOdPath = Path.GetFullPath(odPath).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
+                        string normalizedTarget = fullPath.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
+                        if (normalizedTarget.StartsWith(cleanOdPath, StringComparison.OrdinalIgnoreCase))
+                        {
+                            return true;
+                        }
+                    }
+                }
+
+                // Проверка проблемных облачных провайдеров
+                // Check problematic cloud providers
+                char sep = Path.DirectorySeparatorChar;
+                string[] cloudMarkers =
+                {
+                    sep + "OneDrive",
+                    sep + "Google Drive",
+                    sep + "GoogleDrive",
+                    sep + "iCloudDrive"
+                };
+
+                foreach (string marker in cloudMarkers)
+                {
+                    if (fullPath.IndexOf(marker, StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        return true;
+                    }
+                }
+
+                // Точечная проверка атрибутов WinDivert и winws2
+                // Targeted attribute check WinDivert and winws2
+                FileAttributes dirAttrs = File.GetAttributes(fullPath);
+                if ((dirAttrs & FileAttributes.ReparsePoint) != 0 || (dirAttrs & FileAttributes.Offline) != 0)
+                {
+                    return true;
+                }
+
+                string[] appdrvCandidates =
+                {
+                    Path.Combine(fullPath, "bin", "WinDivert64.sys"),
+                    Path.Combine(fullPath, "bin", "winws2.exe"),
+                };
+
+                foreach (string driverPath in appdrvCandidates)
+                {
+                    if (File.Exists(driverPath))
+                    {
+                        FileAttributes drvAttrs = File.GetAttributes(driverPath);
+                        if ((drvAttrs & FileAttributes.ReparsePoint) != 0 || (drvAttrs & FileAttributes.Offline) != 0)
+                        {
+                            return true;
+                        }
+                    }
+                }
+            }
+            catch
+            {
+                // Игнорируем ошибки доступа при проверке атрибутов
+                // Ignore access errors when checking attributes
+            }
+
+            return false;
+        }
+
         // Проверка наличия дисплейного сервера (X11 или Wayland) в Linux
         // Check for display server (X11 or Wayland) presence in Linux
         public static bool HasDisplayServer()

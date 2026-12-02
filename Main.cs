@@ -404,6 +404,15 @@ namespace libertypre
                 LocaleUtils.WriteTr("InfoUsedTpwsMacOS");
             }
 
+            // Предупреждение при запуске из облачных папок (Windows)
+            // Warning when running from cloud-synced folders (Windows)
+            if (!GeneralUtils.IsLinuxOrMacOS() && GeneralUtils.IsCloudSyncedDirectory(basePath))
+            {
+                Console.ForegroundColor = ConsoleColor.Yellow;
+                LocaleUtils.WriteTr("WarningCloudDirectory", basePath);
+                Console.ResetColor();
+            }
+
             // Проверка и включение TCP timestamps, если он отключен (Windows)
             // Check and enable TCP timestamps if it is disabled (Windows)
             if (!GeneralUtils.IsLinuxOrMacOS())

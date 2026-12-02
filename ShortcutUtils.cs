@@ -78,11 +78,8 @@ $Shortcut.Save();";
                 CreateWindowsShortcut("liberty-pre SWITCH - Games Fake.lnk", selfPath, "--games-blob", ",2");
                 CreateWindowsShortcut("liberty-pre SWITCH - Discord Fake.lnk", selfPath, "--discord-blob", ",2");
                 // custom
-                CreateWindowsShortcut("liberty-pre extra cloudflare warp.lnk", selfPath, "-c extra-cloudflare.cfg");
-                CreateWindowsShortcut("liberty-pre cringe.lnk", selfPath, "-c cringe.cfg");
-                CreateWindowsShortcut("liberty-pre plus extra.lnk", selfPath, "-c plus_extra.cfg");
                 CreateWindowsShortcut("liberty-pre discord.lnk", selfPath, "-c discord.cfg");
-                // similar / from Flowseal/zapret-discord-youtube
+                // similar / customized / from Flowseal/zapret-discord-youtube
                 CreateWindowsShortcut("liberty-pre ALT.lnk", selfPath, "-c ALT.cfg");
                 CreateWindowsShortcut("liberty-pre ALT2.lnk", selfPath, "-c ALT2.cfg");
                 CreateWindowsShortcut("liberty-pre ALT3.lnk", selfPath, "-c ALT3.cfg");
@@ -96,6 +93,7 @@ $Shortcut.Save();";
                 CreateWindowsShortcut("liberty-pre ALT11.lnk", selfPath, "-c ALT11.cfg");
                 CreateWindowsShortcut("liberty-pre ALT12.lnk", selfPath, "-c ALT12.cfg");
                 CreateWindowsShortcut("liberty-pre ALT13.lnk", selfPath, "-c ALT13.cfg");
+                CreateWindowsShortcut("liberty-pre ALT14.lnk", selfPath, "-c ALT14.cfg");
                 CreateWindowsShortcut("liberty-pre fake tls auto.lnk", selfPath, "-c fake_tls_auto.cfg");
                 CreateWindowsShortcut("liberty-pre fake tls auto alt.lnk", selfPath, "-c fake_tls_auto_alt.cfg");
                 CreateWindowsShortcut("liberty-pre fake tls auto alt2.lnk", selfPath, "-c fake_tls_auto_alt2.cfg");
@@ -103,6 +101,7 @@ $Shortcut.Save();";
                 CreateWindowsShortcut("liberty-pre simple fake.lnk", selfPath, "-c simple_fake.cfg");
                 CreateWindowsShortcut("liberty-pre simple fake alt.lnk", selfPath, "-c simple_fake_alt.cfg");
                 CreateWindowsShortcut("liberty-pre simple fake alt2.lnk", selfPath, "-c simple_fake_alt2.cfg");
+                CreateWindowsShortcut("liberty-pre exp.lnk", selfPath, "-c exp.cfg");
             }
             catch (Exception ex)
             {

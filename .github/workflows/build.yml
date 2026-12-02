@@ -6,7 +6,7 @@ on:
       version:
         description: 'zapret version'
         required: true
-        default: '72.13'
+        default: '1.0.8'
 
 jobs:
     build_with_mono:
@@ -56,24 +56,24 @@ jobs:
 
       - name: Download and extract WinDivert and zapret
         run: |
-          wget -O zapret.zip "https://github.com/bol-van/zapret/releases/download/v${{ github.event.inputs.version }}/zapret-v${{ github.event.inputs.version }}.zip"
-          wget -O zapret.tar.gz "https://github.com/bol-van/zapret/releases/download/v${{ github.event.inputs.version }}/zapret-v${{ github.event.inputs.version }}.tar.gz"
+          wget -O zapret2.zip "https://github.com/bol-van/zapret2/releases/download/v${{ github.event.inputs.version }}/zapret2-v${{ github.event.inputs.version }}.zip"
+          wget -O zapret.tar.gz "https://github.com/bol-van/zapret2/releases/download/v${{ github.event.inputs.version }}/zapret2-v${{ github.event.inputs.version }}.tar.gz"
           wget -O WinDivert.zip https://github.com/basil00/WinDivert/releases/download/v2.2.2/WinDivert-2.2.2-A.zip
           wget -O bin/Release/bin/arm64/WinDivert64.sys https://raw.githubusercontent.com/bol-van/zapret-win-bundle/master/arm64/WinDivert64.sys
           unzip -j WinDivert.zip "*/x64/WinDivert.dll" -d bin/Release/bin/arm64/
           unzip -j WinDivert.zip "*/x64/WinDivert.dll" "*/x64/WinDivert64.sys" -d bin/Release/bin/
-          unzip -j zapret.zip "*/binaries/windows-x86_64/winws.exe" "*/binaries/windows-x86_64/cygwin1.dll" -d bin/Release/bin/
-          unzip -j zapret.zip "*/binaries/windows-x86_64/winws.exe" "*/binaries/windows-x86_64/cygwin1.dll" -d bin/Release/bin/arm64/
-          tar -xvzf zapret.tar.gz -C "bin/Release_linux/bin" --wildcards --strip-components=3 '*/binaries/linux-x86_64/*'
-          tar -xvzf zapret.tar.gz -C "bin/Release_linux/bin/arm64" --wildcards --strip-components=3 '*/binaries/linux-arm64/*'
-          unzip -j zapret.zip "*/files/fake/tls_clienthello_www_google_com.bin" "*/files/fake/quic_initial_www_google_com.bin" "*/files/fake/tls_clienthello_vk_com.bin" "*/files/fake/quic_initial_vk_com.bin" "*/files/fake/stun.bin" -d "bin/Release/data/"
-          unzip -j zapret.zip "*/files/fake/tls_clienthello_www_google_com.bin" "*/files/fake/quic_initial_www_google_com.bin" "*/files/fake/tls_clienthello_vk_com.bin" "*/files/fake/quic_initial_vk_com.bin" "*/files/fake/stun.bin" -d "bin/Release_linux/data/"
+          unzip -j zapret2.zip "*/binaries/windows-x86_64/winws2.exe" "*/binaries/windows-x86_64/cygwin1.dll" -d bin/Release/bin/
+          unzip -j zapret2.zip "*/binaries/windows-x86_64/winws2.exe" "*/binaries/windows-x86_64/cygwin1.dll" -d bin/Release/bin/arm64/
+          tar -xvzf zapret2.tar.gz -C "bin/Release_linux/bin" --wildcards --strip-components=3 '*/binaries/linux-x86_64/*'
+          tar -xvzf zapret2.tar.gz -C "bin/Release_linux/bin/arm64" --wildcards --strip-components=3 '*/binaries/linux-arm64/*'
+          unzip -j zapret2.zip "*/lua/zapret-lib.lua" "*/lua/zapret-antidpi.lua" "*/files/fake/tls_clienthello_vk_com.bin" "*/files/fake/quic_initial_vk_com.bin" -d "bin/Release/data/"
+          unzip -j zapret2.zip "*/lua/zapret-lib.lua" "*/lua/zapret-antidpi.lua" "*/files/fake/tls_clienthello_vk_com.bin" "*/files/fake/quic_initial_vk_com.bin" -d "bin/Release_linux/data/"
 
       - name: Rename and clean
         run: |
           mv "bin/Release/" "bin/liberty-pre-${{ env.BUILD_DATE }}"
           mv "bin/Release_linux/" "bin/liberty-pre-linux-${{ env.BUILD_DATE }}"
-          rm zapret.zip zapret.tar.gz WinDivert.zip
+          rm zapret2.zip zapret2.tar.gz WinDivert.zip
 
       - name: Copy lists and configs
         run: |
@@ -83,6 +83,8 @@ jobs:
           cp data/*.cfg "bin/liberty-pre-linux-${{ env.BUILD_DATE }}/configs"
           cp data/*.bin "bin/liberty-pre-${{ env.BUILD_DATE }}/data"
           cp data/*.bin "bin/liberty-pre-linux-${{ env.BUILD_DATE }}/data"
+          cp data/*.lua "bin/liberty-pre-${{ env.BUILD_DATE }}/data"
+          cp data/*.lua "bin/liberty-pre-linux-${{ env.BUILD_DATE }}/data"
           cp LICENSE "bin/liberty-pre-${{ env.BUILD_DATE }}"
           cp LICENSE "bin/liberty-pre-linux-${{ env.BUILD_DATE }}"
           cp README*.md "bin/liberty-pre-${{ env.BUILD_DATE }}"
